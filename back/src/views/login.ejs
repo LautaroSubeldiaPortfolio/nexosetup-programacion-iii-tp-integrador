@@ -1,0 +1,32 @@
+<%# login.ejs: pantalla de ingreso del admin. "error" lo pasa el controlador (null si no hay) %>
+<%- include("partials/head") %>
+<%- include("partials/header") %>
+
+<div class="login-box">
+	<div class="card">
+		<h1>Panel de administración</h1>
+		<p class="muted">Ingresá con tu cuenta de administrador.</p>
+
+		<% if (error) { %>
+			<div class="alert" role="alert"><%= error %></div>
+		<% } %>
+
+		<%# form html nativo: manda email y password por POST a /login (urlencoded). no usa fetch, el servidor responde con redirect o re-renderiza con error %>
+		<form class="form" action="/login" method="POST">
+			<label for="email">Email
+				<input type="email" name="email" id="email" required autocomplete="username">
+			</label>
+
+			<label for="password">Contraseña
+				<input type="password" name="password" id="password" required autocomplete="current-password">
+			</label>
+
+			<div class="form__actions">
+				<button class="btn" type="submit">Ingresar</button>
+				<button class="btn btn--ghost" type="button" id="btnAcceso">Acceso rápido</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<%- include("partials/footer", { scripts: ["/js/login.js"] }) %>

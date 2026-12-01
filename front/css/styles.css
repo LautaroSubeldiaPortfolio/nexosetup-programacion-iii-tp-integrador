@@ -1,0 +1,643 @@
+/* ! variables de tema: para cambiar de tema solo cambia el atributo data-theme del <html> */
+:root,
+[data-theme="dark"] {
+	--bg: #0d0f14;
+	--card: #161a22;
+	--card-2: #1d2230;
+	--accent: #00e5ff;
+	--accent-2: #8b5cf6;
+	--text: #e6e9ef;
+	--muted: #8a93a6;
+	--border: #262c3a;
+	--danger: #ff5c7a;
+	--on-accent: #06222a;
+}
+
+[data-theme="light"] {
+	--bg: #f4f6fa;
+	--card: #ffffff;
+	--card-2: #eef1f7;
+	--accent: #0891b2;
+	--accent-2: #7c3aed;
+	--text: #11151c;
+	--muted: #5b6577;
+	--border: #d9dfeb;
+	--danger: #d6264a;
+	--on-accent: #ffffff;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+/* ! si no, las clases con display pisan al atributo hidden */
+[hidden] {
+	display: none !important;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--bg);
+	color: var(--text);
+	font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+	line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+	font-family: "Rajdhani", "Segoe UI", sans-serif;
+	letter-spacing: 0.5px;
+	margin: 0 0 0.4rem;
+}
+
+a {
+	color: var(--accent);
+}
+
+img {
+	max-width: 100%;
+	display: block;
+}
+
+p {
+	margin: 0 0 0.5rem;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+/* ! ---- header ---- */
+.header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	background: var(--card);
+	border-bottom: 1px solid var(--border);
+}
+
+.header__inner {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 0.6rem 1rem;
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	text-decoration: none;
+	color: var(--text);
+	font-family: "Rajdhani", sans-serif;
+	font-weight: 700;
+	font-size: 1.5rem;
+}
+
+.brand img {
+	width: 36px;
+	height: 36px;
+}
+
+.nav {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	flex-wrap: wrap;
+	margin-left: auto;
+}
+
+.nav a,
+.nav button {
+	color: var(--text);
+	text-decoration: none;
+	background: none;
+	border: 1px solid transparent;
+	padding: 0.4rem 0.75rem;
+	border-radius: 8px;
+	font: inherit;
+	cursor: pointer;
+}
+
+.nav a:hover,
+.nav button:hover {
+	border-color: var(--border);
+	background: var(--card-2);
+}
+
+.nav a.active {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.badge-count {
+	display: inline-block;
+	min-width: 1.4rem;
+	text-align: center;
+	padding: 0 0.4rem;
+	margin-left: 0.2rem;
+	border-radius: 99px;
+	background: var(--accent);
+	color: var(--on-accent);
+	font-size: 0.8rem;
+	font-weight: 700;
+}
+
+/* ! ---- layout ---- */
+.main {
+	flex: 1;
+	width: 100%;
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 1.5rem 1rem 2.5rem;
+}
+
+.main--center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.footer {
+	text-align: center;
+	color: var(--muted);
+	font-size: 0.85rem;
+	padding: 1.2rem 1rem;
+	border-top: 1px solid var(--border);
+}
+
+.footer p {
+	margin: 0.15rem 0;
+}
+
+.page-title {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+	margin-bottom: 1rem;
+}
+
+.page-title h1 {
+	font-size: 2rem;
+	margin: 0;
+}
+
+/* ! ---- botones ---- */
+.btn {
+	display: inline-block;
+	background: linear-gradient(135deg, var(--accent), var(--accent-2));
+	color: var(--on-accent);
+	border: 1px solid transparent;
+	border-radius: 8px;
+	padding: 0.55rem 1.1rem;
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	text-align: center;
+	cursor: pointer;
+}
+
+.btn:hover {
+	filter: brightness(1.1);
+}
+
+.btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+	filter: none;
+}
+
+.btn--ghost {
+	background: transparent;
+	color: var(--text);
+	border-color: var(--border);
+}
+
+.btn--danger {
+	background: var(--danger);
+	color: #fff;
+}
+
+.btn--small {
+	padding: 0.3rem 0.7rem;
+	font-size: 0.85rem;
+}
+
+/* ! ---- cards y formularios ---- */
+.card {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 1.2rem;
+}
+
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
+}
+
+.form label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	font-weight: 500;
+}
+
+.form input {
+	background: var(--bg);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 0.65rem 0.75rem;
+	font: inherit;
+}
+
+.form__actions {
+	display: flex;
+	gap: 0.6rem;
+	flex-wrap: wrap;
+}
+
+.alert {
+	border-radius: 8px;
+	padding: 0.7rem 0.9rem;
+	border: 1px solid var(--danger);
+	color: var(--danger);
+	background: color-mix(in srgb, var(--danger) 10%, transparent);
+}
+
+/* ! --- bienvenida ---- */
+.welcome {
+	width: 100%;
+	max-width: 460px;
+	text-align: center;
+	padding: 2rem 1.6rem;
+}
+
+.welcome__logo {
+	width: 96px;
+	height: 96px;
+	margin: 0 auto 0.6rem;
+}
+
+.welcome h1 {
+	font-size: 2.6rem;
+	margin: 0;
+}
+
+.slogan {
+	font-family: "Rajdhani", sans-serif;
+	font-size: 1.4rem;
+	font-weight: 600;
+	background: linear-gradient(135deg, var(--accent), var(--accent-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.welcome .form {
+	text-align: left;
+	margin-top: 1.2rem;
+}
+
+/* ! ---- tabs de categorias ---- */
+.tabs {
+	display: flex;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+	margin-bottom: 1.2rem;
+}
+
+.tab {
+	background: var(--card);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 99px;
+	padding: 0.45rem 1.1rem;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.tab:hover {
+	border-color: var(--accent);
+}
+
+.tab.active {
+	background: linear-gradient(135deg, var(--accent), var(--accent-2));
+	color: var(--on-accent);
+	border-color: transparent;
+}
+
+/* ! ---- grilla de productos ---- */
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 1.1rem;
+}
+
+.producto {
+	display: flex;
+	flex-direction: column;
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	overflow: hidden;
+	transition: transform 0.15s, border-color 0.15s;
+}
+
+.producto:hover {
+	transform: translateY(-3px);
+	border-color: var(--accent);
+}
+
+.producto__img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	background: var(--card-2);
+}
+
+.producto__body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	flex: 1;
+	padding: 0.9rem 1rem 1rem;
+}
+
+.producto__nombre {
+	font-size: 1.3rem;
+	margin: 0;
+}
+
+.producto__variante {
+	font-size: 0.9rem;
+}
+
+.producto__desc {
+	font-size: 0.9rem;
+	color: var(--muted);
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.producto__precio {
+	font-family: "Rajdhani", sans-serif;
+	font-size: 1.6rem;
+	font-weight: 700;
+	color: var(--accent);
+	margin-top: auto;
+	padding-top: 0.4rem;
+}
+
+.cantidad {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.cantidad__valor {
+	min-width: 2rem;
+	text-align: center;
+	font-weight: 700;
+}
+
+.paginacion {
+	display: flex;
+	justify-content: center;
+	gap: 0.4rem;
+	flex-wrap: wrap;
+	margin-top: 1.6rem;
+}
+
+/* ! ---- carrito ---- */
+.vacio {
+	text-align: center;
+	padding: 2rem 1rem;
+}
+
+.lista {
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	margin-bottom: 1.2rem;
+}
+
+.renglon {
+	display: grid;
+	grid-template-columns: 84px 1fr auto auto auto;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.8rem 1rem;
+}
+
+.renglon__img {
+	width: 84px;
+	height: 64px;
+	object-fit: cover;
+	border-radius: 8px;
+	background: var(--card-2);
+}
+
+.renglon__nombre {
+	font-size: 1.15rem;
+	margin: 0;
+}
+
+.renglon__subtotal {
+	font-family: "Rajdhani", sans-serif;
+	font-size: 1.3rem;
+	font-weight: 700;
+	margin: 0;
+	min-width: 6.5rem;
+	text-align: right;
+}
+
+.resumen {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.resumen__total {
+	font-size: 1.2rem;
+}
+
+.resumen__total strong {
+	font-family: "Rajdhani", sans-serif;
+	font-size: 2rem;
+	color: var(--accent);
+	margin-left: 0.6rem;
+}
+
+.resumen__acciones {
+	display: flex;
+	gap: 0.6rem;
+	flex-wrap: wrap;
+}
+
+/* ! ---- modal ---- */
+dialog {
+	background: var(--card);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 1.4rem;
+	max-width: 420px;
+	width: calc(100% - 2rem);
+}
+
+dialog::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+dialog .form__actions {
+	margin-top: 1rem;
+	justify-content: flex-end;
+}
+
+/* ! ---- ticket ---- */
+.ticket {
+	width: 100%;
+	max-width: 560px;
+	padding: 1.6rem;
+}
+
+.ticket__head {
+	text-align: center;
+	margin-bottom: 1rem;
+}
+
+.ticket__logo {
+	width: 64px;
+	height: 64px;
+	margin: 0 auto 0.3rem;
+}
+
+.ticket__head h1 {
+	font-size: 2rem;
+	margin: 0;
+}
+
+.ticket__datos {
+	margin: 0 0 1rem;
+	padding: 0.8rem 0;
+	border-top: 1px dashed var(--border);
+	border-bottom: 1px dashed var(--border);
+}
+
+.ticket__datos div {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.15rem 0;
+}
+
+.ticket__datos dt {
+	color: var(--muted);
+}
+
+.ticket__datos dd {
+	margin: 0;
+	font-weight: 600;
+	text-align: right;
+}
+
+.table-wrap {
+	overflow-x: auto;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th,
+td {
+	text-align: left;
+	padding: 0.5rem 0.4rem;
+	border-bottom: 1px solid var(--border);
+}
+
+th {
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--muted);
+}
+
+.num {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.ticket__total {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	font-size: 1.2rem;
+	margin: 1rem 0;
+}
+
+.ticket__total strong {
+	font-family: "Rajdhani", sans-serif;
+	font-size: 2rem;
+	color: var(--accent);
+}
+
+.ticket__acciones {
+	justify-content: center;
+}
+
+/* ! ---- responsive ---- */
+@media (max-width: 720px) {
+	.nav {
+		margin-left: 0;
+		width: 100%;
+	}
+
+	.renglon {
+		grid-template-columns: 72px 1fr;
+	}
+
+	.renglon__img {
+		width: 72px;
+		height: 56px;
+	}
+
+	.renglon .cantidad,
+	.renglon__subtotal,
+	.renglon > .btn {
+		grid-column: 2;
+	}
+
+	.renglon__subtotal {
+		text-align: left;
+	}
+
+	.page-title h1 {
+		font-size: 1.7rem;
+	}
+}

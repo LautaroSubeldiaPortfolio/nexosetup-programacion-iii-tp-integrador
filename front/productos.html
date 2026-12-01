@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- productos: la grilla, las tabs y la paginacion las dibuja js/productos.js con datos de la api -->
+<html lang="es" data-theme="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Productos · NexoSetup</title>
+	<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/styles.css">
+	<script>
+		// tema guardado aplicado antes de pintar (evita el parpadeo)
+		try {
+			document.documentElement.dataset.theme = localStorage.getItem("tema") || "dark";
+		} catch (e) {}
+	</script>
+</head>
+<body data-page="productos">
+	<!-- header y footer los inyecta js/common.js (armarLayout), asi no se repiten en cada pagina -->
+	<div id="app-header"></div>
+
+	<main class="main">
+		<div class="page-title">
+			<h1>Productos</h1>
+			<p class="muted" id="saludo"></p>
+		</div>
+
+		<div class="tabs" id="tabs" role="tablist" aria-label="Categorías"></div>
+
+		<p id="estado" class="muted" role="status">Cargando productos...</p>
+		<div class="grid" id="grilla"></div>
+
+		<nav class="paginacion" id="paginacion" aria-label="Paginación"></nav>
+	</main>
+
+	<div id="app-footer"></div>
+
+	<!-- el orden importa: config (API_URL) -> common (helpers) -> js de la pagina. son scripts clasicos, comparten el scope global -->
+	<script src="js/config.js"></script>
+	<script src="js/common.js"></script>
+	<script src="js/productos.js"></script>
+</body>
+</html>

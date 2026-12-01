@@ -1,0 +1,82 @@
+<%# dashboard.ejs: listado de productos del admin separado por categoria (ssr: el servidor arma el html con los datos que le pasa el controlador) %>
+<%- include("partials/head") %>
+<%- include("partials/header") %>
+
+<div class="page-title">
+	<h1>Productos</h1>
+	<div class="actions">
+		<a class="btn" href="/dashboard/productos/nuevo">Agregar producto</a>
+		<a class="btn btn--ghost" href="/export/sales">Descargar ventas (Excel)</a>
+	</div>
+</div>
+
+<div class="stats">
+	<div class="stat"><strong><%= total %></strong><span class="muted">productos</span></div>
+	<div class="stat"><strong><%= activos %></strong><span class="muted">activos</span></div>
+	<div class="stat"><strong><%= total - activos %></strong><span class="muted">inactivos</span></div>
+</div>
+
+<%# groups viene del controlador (view.controllers.js): [{ category, products }]. forEach en ejs = bucle del lado del servidor, el navegador recibe el html ya armado %>
+<% groups.forEach((group) => { %>
+	<h2><%= group.category %></h2>
+	<div class="table-wrap">
+		<table>
+			<thead>
+				<tr>
+					<th>Imagen</th>
+					<th>Producto</th>
+					<th>Precio</th>
+					<th>Estado</th>
+					<th>Acciones</th>
+				</tr>
+			</thead>
+			<tbody>
+				<% if (group.products.length === 0) { %>
+					<tr><td colspan="5" class="muted">No hay productos en esta categoría.</td></tr>
+				<% } %>
+				<% group.products.forEach((p) => { %>
+					<tr class="<%= p.active ? '' : 'row-inactive' %>">
+						<%# la etiqueta de salida con = escapa el html (evita xss); la que lleva guion NO escapa, solo se usa para los include %>
+						<td><img class="thumb" src="<%= p.image %>" alt="<%= p.name %>" onerror="this.onerror=null;this.src='/img/placeholder.svg'"></td>
+						<td>
+							<strong><%= p.name %></strong><br>
+							<span class="muted"><%= p.variant %></span>
+						</td>
+						<td>$ <%= p.price.toLocaleString("es-AR") %></td>
+						<td>
+							<% if (p.active) { %>
+								<span class="badge badge--ok">Activo</span>
+							<% } else { %>
+								<span class="badge badge--off">Inactivo</span>
+							<% } %>
+						</td>
+						<td>
+							<div class="actions">
+								<a class="btn btn--ghost btn--small" href="/dashboard/productos/<%= p.id %>/editar">Editar</a>
+								<% if (p.active) { %>
+									<%# data-* guarda el id y la accion en el boton; dashboard.js los lee con boton.dataset %>
+									<button class="btn btn--danger btn--small js-toggle" type="button" data-id="<%= p.id %>" data-action="desactivar" data-name="<%= p.name %>">Eliminar</button>
+								<% } else { %>
+									<button class="btn btn--ok btn--small js-toggle" type="button" data-id="<%= p.id %>" data-action="activar" data-name="<%= p.name %>">Activar</button>
+								<% } %>
+							</div>
+						</td>
+					</tr>
+				<% }) %>
+			</tbody>
+		</table>
+	</div>
+<% }) %>
+
+<%# modal nativo de html (<dialog>): se abre con modal.showModal() desde dashboard.js; sirve para confirmar la baja %>
+<dialog id="modalConfirm">
+	<h2 id="modalTitulo">¿Estás seguro?</h2>
+	<p id="modalTexto" class="muted"></p>
+	<p id="modalError" class="alert" hidden></p>
+	<div class="form__actions">
+		<button class="btn btn--ghost" type="button" id="modalCancelar">Cancelar</button>
+		<button class="btn" type="button" id="modalConfirmar">Confirmar</button>
+	</div>
+</dialog>
+
+<%- include("partials/footer", { scripts: ["/js/dashboard.js"] }) %>

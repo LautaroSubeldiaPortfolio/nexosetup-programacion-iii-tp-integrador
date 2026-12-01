@@ -1,0 +1,14 @@
+<%# partials/footer.ejs: cierra el main y carga los scripts (theme.js en todas + los propios de cada pagina) %>
+</main>
+
+<footer class="footer">
+	TP Integrador 2026 · Programación III · Lautaro Subeldia
+</footer>
+
+<script src="/js/theme.js"></script>
+<%# cada vista le pasa por parametro sus propios scripts: include("partials/footer", { scripts: [...] }); si no manda ninguno, typeof evita el error %>
+<% (typeof scripts !== "undefined" ? scripts : []).forEach((src) => { %>
+	<script src="<%= src %>"></script>
+<% }) %>
+</body>
+</html>

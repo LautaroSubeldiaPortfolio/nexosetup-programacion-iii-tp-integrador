@@ -108,8 +108,8 @@ export const validateSaleBody = (req, res, next) => {
 		// recorremos cada item para validar product_id y cantidad (el ?. evita romper si el item es null)
 		items.forEach((item, i) => {
 			if (!enteroPositivo(item?.product_id)) errors.push(`items[${i}]: product_id inválido`);
-			if (!enteroPositivo(item?.quantity) || Number(item.quantity) > 99) {
-				errors.push(`items[${i}]: la cantidad tiene que ser un entero entre 1 y 99`);
+			if (!enteroPositivo(item?.quantity) || Number(item.quantity) > 20) {
+				errors.push(`items[${i}]: la cantidad tiene que ser un entero entre 1 y 20`);
 			}
 		});
 	}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- carrito: lo dibuja js/carrito.js desde localStorage; el modal confirma la compra -->
+<html lang="es" data-theme="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Carrito · NexoSetup</title>
+	<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/styles.css">
+	<script>
+		// tema guardado aplicado antes de pintar (evita el parpadeo)
+		try {
+			document.documentElement.dataset.theme = localStorage.getItem("tema") || "dark";
+		} catch (e) {}
+	</script>
+</head>
+<body data-page="carrito">
+	<!-- header y footer los inyecta js/common.js (armarLayout), asi no se repiten en cada pagina -->
+	<div id="app-header"></div>
+
+	<main class="main">
+		<div class="page-title">
+			<h1>Tu carrito</h1>
+		</div>
+
+		<div id="vacio" class="card vacio" hidden>
+			<p>Todavía no agregaste nada al carrito.</p>
+			<a class="btn" href="productos.html">Ver productos</a>
+		</div>
+
+		<div id="contenido" hidden>
+			<div class="lista" id="lista"></div>
+
+			<div class="resumen card">
+				<div class="resumen__total">
+					<span>Total</span>
+					<strong id="total">$ 0</strong>
+				</div>
+				<div class="resumen__acciones">
+					<a class="btn btn--ghost" href="productos.html">Seguir comprando</a>
+					<button class="btn" type="button" id="btnConfirmar">Confirmar compra</button>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<dialog id="modalCompra">
+		<h2>¿Confirmás la compra?</h2>
+		<p class="muted" id="modalResumen"></p>
+		<p id="modalError" class="alert" role="alert" hidden></p>
+		<div class="form__actions">
+			<button class="btn btn--ghost" type="button" id="modalCancelar">Cancelar</button>
+			<button class="btn" type="button" id="modalAceptar">Sí, confirmar</button>
+		</div>
+	</dialog>
+
+	<div id="app-footer"></div>
+
+	<!-- el orden importa: config (API_URL) -> common (helpers) -> js de la pagina. son scripts clasicos, comparten el scope global -->
+	<script src="js/config.js"></script>
+	<script src="js/common.js"></script>
+	<script src="js/carrito.js"></script>
+</body>
+</html>

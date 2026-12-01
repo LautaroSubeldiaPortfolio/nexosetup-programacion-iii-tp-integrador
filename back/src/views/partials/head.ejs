@@ -1,0 +1,20 @@
+<%# partials/head.ejs: parte de arriba de todas las paginas (doctype, head, css). cada vista lo incluye con include("partials/head"); "title" lo pasa cada controlador %>
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title><%= title %> · NexoSetup</title>
+	<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/css/styles.css">
+	<script>
+		// aplico el tema guardado antes de que se pinte la pagina, asi no parpadea
+		try {
+			document.documentElement.dataset.theme = localStorage.getItem("tema") || "dark";
+		} catch (e) {}
+	</script>
+</head>
+<body>

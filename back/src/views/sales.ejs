@@ -1,0 +1,44 @@
+<%# sales.ejs: listado de ventas para el admin, con los productos de cada una %>
+<%- include("partials/head") %>
+<%- include("partials/header") %>
+
+<div class="page-title">
+	<h1>Ventas</h1>
+	<a class="btn" href="/export/sales">Descargar Excel</a>
+</div>
+
+<% if (sales.length === 0) { %>
+	<p class="muted">Todavía no se registró ninguna venta.</p>
+<% } else { %>
+	<div class="table-wrap">
+		<table>
+			<thead>
+				<tr>
+					<th>N°</th>
+					<th>Fecha</th>
+					<th>Cliente</th>
+					<th>Productos</th>
+					<th>Total</th>
+				</tr>
+			</thead>
+			<tbody>
+				<%# cada venta trae su lista de productos (relacion muchos a muchos resuelta en el modelo) %>
+				<% sales.forEach((sale) => { %>
+					<tr>
+						<td><%= String(sale.id).padStart(6, "0") %></td>
+						<td><%= sale.date %></td>
+						<td><%= sale.user_name %></td>
+						<td>
+							<% sale.products.forEach((p) => { %>
+								<div><%= p.quantity %> x <%= p.name %> <span class="muted">($ <%= p.unit_price.toLocaleString("es-AR") %>)</span></div>
+							<% }) %>
+						</td>
+						<td><strong>$ <%= sale.total_price.toLocaleString("es-AR") %></strong></td>
+					</tr>
+				<% }) %>
+			</tbody>
+		</table>
+	</div>
+<% } %>
+
+<%- include("partials/footer") %>

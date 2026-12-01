@@ -1,0 +1,64 @@
+<%# product-form.ejs: la MISMA vista sirve para alta y modificacion. "mode" (crear/editar) y "product" (null en el alta) vienen del controlador %>
+<%- include("partials/head") %>
+<%- include("partials/header") %>
+
+<div class="page-title">
+	<h1><%= mode === "crear" ? "Agregar producto" : "Modificar producto" %></h1>
+</div>
+
+<div class="card product-form">
+	<div id="formError" class="alert" role="alert" hidden></div>
+
+	<%# enctype multipart es obligatorio para poder subir el archivo; product-form.js manda el form con fetch y lee data-mode / data-id para saber si es alta (POST) o edicion (PUT) %>
+	<form
+		id="productForm"
+		class="form"
+		data-mode="<%= mode %>"
+		data-id="<%= product ? product.id : '' %>"
+		enctype="multipart/form-data"
+	>
+		<label for="name">Nombre
+			<input type="text" name="name" id="name" maxlength="80" required value="<%= product ? product.name : '' %>">
+		</label>
+
+		<label for="variant">Variante
+			<input type="text" name="variant" id="variant" maxlength="80" placeholder="ej: Switch Red, negro" value="<%= product && product.variant ? product.variant : '' %>">
+		</label>
+
+		<label for="description">Descripción
+			<textarea name="description" id="description" rows="3" maxlength="300"><%= product && product.description ? product.description : '' %></textarea>
+		</label>
+
+		<label for="price">Precio (ARS)
+			<input type="number" name="price" id="price" min="1" step="0.01" required value="<%= product ? product.price : '' %>">
+		</label>
+
+		<label for="category_id">Categoría
+			<select name="category_id" id="category_id" required>
+				<option value="">Elegí una categoría</option>
+				<% categories.forEach((c) => { %>
+					<option value="<%= c.id %>" <%= product && product.category_id === c.id ? "selected" : "" %>><%= c.name %></option>
+				<% }) %>
+			</select>
+		</label>
+
+		<label for="image">Imagen <%= mode === "editar" ? "(dejala vacía para conservar la actual)" : "" %>
+			<input type="file" name="image" id="image" accept="image/*" <%= mode === "crear" ? "required" : "" %>>
+		</label>
+
+		<img
+			id="preview"
+			class="preview"
+			src="<%= product ? product.image : '/img/placeholder.svg' %>"
+			alt="Vista previa de la imagen"
+			onerror="this.onerror=null;this.src='/img/placeholder.svg'"
+		>
+
+		<div class="form__actions">
+			<button class="btn" type="submit"><%= mode === "crear" ? "Agregar" : "Guardar cambios" %></button>
+			<a class="btn btn--ghost" href="/dashboard">Cancelar</a>
+		</div>
+	</form>
+</div>
+
+<%- include("partials/footer", { scripts: ["/js/product-form.js"] }) %>

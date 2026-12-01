@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- ticket: muestra la venta que devolvio la api y arma el pdf con jsPDF (cdn) -->
+<html lang="es" data-theme="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ticket · NexoSetup</title>
+	<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/styles.css">
+	<script>
+		// tema guardado aplicado antes de pintar (evita el parpadeo)
+		try {
+			document.documentElement.dataset.theme = localStorage.getItem("tema") || "dark";
+		} catch (e) {}
+	</script>
+	<!-- cdn de jsPDF para generar el pdf del ticket -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body data-page="ticket">
+	<!-- header y footer los inyecta js/common.js (armarLayout), asi no se repiten en cada pagina -->
+	<div id="app-header"></div>
+
+	<main class="main main--center">
+		<section class="ticket card" id="ticket" aria-label="Ticket de compra">
+			<header class="ticket__head">
+				<img src="img/logo.svg" alt="Logo de NexoSetup" class="ticket__logo">
+				<h1>NexoSetup</h1>
+				<p class="muted">¡Gracias por tu compra!</p>
+			</header>
+
+			<dl class="ticket__datos">
+				<div><dt>N° de venta</dt><dd id="tNumero"></dd></div>
+				<div><dt>Fecha</dt><dd id="tFecha"></dd></div>
+				<div><dt>Cliente</dt><dd id="tCliente"></dd></div>
+			</dl>
+
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th>Producto</th>
+							<th class="num">Cant.</th>
+							<th class="num">Precio</th>
+							<th class="num">Subtotal</th>
+						</tr>
+					</thead>
+					<tbody id="tDetalle"></tbody>
+				</table>
+			</div>
+
+			<p class="ticket__total">Total <strong id="tTotal"></strong></p>
+
+			<div class="form__actions ticket__acciones">
+				<button class="btn" type="button" id="btnPdf">Descargar PDF</button>
+				<button class="btn btn--ghost" type="button" id="btnSalir">Salir</button>
+			</div>
+		</section>
+	</main>
+
+	<div id="app-footer"></div>
+
+	<!-- el orden importa: config (API_URL) -> common (helpers) -> js de la pagina. son scripts clasicos, comparten el scope global -->
+	<script src="js/config.js"></script>
+	<script src="js/common.js"></script>
+	<script src="js/ticket.js"></script>
+</body>
+</html>

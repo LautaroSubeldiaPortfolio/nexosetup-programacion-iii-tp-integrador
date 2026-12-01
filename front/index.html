@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- bienvenida: pide el nombre (se guarda en sessionStorage) y deja pasar a productos -->
+<html lang="es" data-theme="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Bienvenida · NexoSetup</title>
+	<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/styles.css">
+	<script>
+		// aplico el tema guardado antes de pintar, asi no parpadea
+		// tema guardado aplicado antes de pintar (evita el parpadeo)
+		try {
+			document.documentElement.dataset.theme = localStorage.getItem("tema") || "dark";
+		} catch (e) {}
+	</script>
+</head>
+<body data-page="inicio">
+	<!-- header y footer los inyecta js/common.js (armarLayout), asi no se repiten en cada pagina -->
+	<div id="app-header"></div>
+
+	<main class="main main--center">
+		<section class="card welcome">
+			<img class="welcome__logo" src="img/logo.svg" alt="Logo de NexoSetup">
+			<h1>NexoSetup</h1>
+			<p class="slogan">Armá tu setup</p>
+			<p class="muted">Periféricos, componentes y accesorios gamer. Ingresá tu nombre para empezar a comprar.</p>
+
+			<form id="formBienvenida" class="form" novalidate>
+				<label for="nombre">Tu nombre
+					<input type="text" id="nombre" name="nombre" maxlength="40" autocomplete="given-name" placeholder="Nombre" required>
+				</label>
+				<p id="errorNombre" class="alert" role="alert" hidden></p>
+				<button class="btn" type="submit">Continuar</button>
+			</form>
+		</section>
+	</main>
+
+	<div id="app-footer"></div>
+
+	<!-- el orden importa: config (API_URL) -> common (helpers) -> js de la pagina. son scripts clasicos, comparten el scope global -->
+	<script src="js/config.js"></script>
+	<script src="js/common.js"></script>
+	<script src="js/index.js"></script>
+</body>
+</html>

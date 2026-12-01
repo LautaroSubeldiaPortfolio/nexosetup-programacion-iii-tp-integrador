@@ -1,0 +1,30 @@
+<%# partials/header.ejs: barra de navegacion del panel, reutilizada en todas las vistas %>
+<header class="header">
+	<div class="header__inner">
+		<a class="brand" href="/dashboard">
+			<img src="/img/logo.svg" alt="Logo de NexoSetup">
+			<span>NexoSetup</span>
+		</a>
+
+		<nav class="nav" aria-label="Navegación del panel">
+			<%# "user" sale de res.locals (index.js): si hay sesion mostramos el menu del admin, sino solo "Login" %>
+			<% if (user) { %>
+				<a href="/dashboard" class="<%= title === 'Productos' ? 'active' : '' %>">Productos</a>
+				<a href="/dashboard/ventas" class="<%= title === 'Ventas' ? 'active' : '' %>">Ventas</a>
+				<a href="/export/sales">Excel de ventas</a>
+			<% } else { %>
+				<a href="/login" class="active">Login</a>
+			<% } %>
+			<a href="<%= frontUrl %>">Ver tienda</a>
+			<button type="button" id="btnTema" aria-label="Cambiar tema">Tema</button>
+			<% if (user) { %>
+				<%# logout por POST (no por link) para que nadie pueda cerrarte la sesion con un <a> o <img> %>
+				<form action="/logout" method="POST">
+					<button type="submit">Salir (<%= user.name %>)</button>
+				</form>
+			<% } %>
+		</nav>
+	</div>
+</header>
+
+<main class="main">
